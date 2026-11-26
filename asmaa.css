@@ -1,0 +1,1308 @@
+/* ===== 1. GENERAL ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --purple: #49345F;
+    --purple-light: #80649A;
+    --rose: #B87591;
+    --gold: #D5B477;
+    --cream: #FBF7F5;
+    --text: #493C50;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    padding: 30px 15px;
+    overflow-x: hidden;
+    color: white;
+
+    background:
+        radial-gradient(circle at 10% 15%, #674D78 0, transparent 30%),
+        radial-gradient(circle at 90% 85%, #70475E 0, transparent 30%),
+        linear-gradient(135deg, #21192D, #382541, #30233C);
+
+    background-attachment: fixed;
+}
+
+
+/* ===== 2. STARS ===== */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body::before {
+    background-image:
+        radial-gradient(2px 2px at 10% 15%, white 99%, transparent),
+        radial-gradient(2px 2px at 25% 70%, white 99%, transparent),
+        radial-gradient(2px 2px at 40% 30%, white 99%, transparent),
+        radial-gradient(2px 2px at 70% 20%, white 99%, transparent),
+        radial-gradient(2px 2px at 85% 60%, white 99%, transparent);
+
+    background-size: 350px 350px;
+    animation: starsMove 35s linear infinite, twinkle 3s infinite alternate;
+}
+
+body::after {
+    background-image:
+        radial-gradient(3px 3px at 20% 25%, #F7D98A 99%, transparent),
+        radial-gradient(3px 3px at 75% 15%, #F7D98A 99%, transparent),
+        radial-gradient(2px 2px at 60% 80%, white 99%, transparent);
+
+    background-size: 450px 450px;
+    animation: starsMove 50s linear infinite reverse;
+}
+
+@keyframes starsMove {
+    to {
+        background-position: 450px 450px;
+    }
+}
+
+@keyframes twinkle {
+    to {
+        opacity: .35;
+    }
+}
+
+
+/* ===== 3. MAIN CONTAINER ===== */
+
+.app-container {
+    position: relative;
+    isolation: isolate;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 1150px;
+    margin: auto;
+    padding: 30px;
+
+    border-radius: 26px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(104, 76, 119, .78),
+        rgba(65, 48, 82, .82)
+    );
+
+    border: 1px solid rgba(225, 195, 151, .45);
+
+    backdrop-filter: blur(20px);
+
+    box-shadow: 0 25px 60px rgba(0,0,0,.35);
+}
+
+/* Stars over the container */
+
+.app-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    z-index: 5;
+    pointer-events: none;
+
+    border-radius: inherit;
+
+    background-image:
+        radial-gradient(2px 2px at 12% 20%, white 99%, transparent),
+        radial-gradient(2px 2px at 35% 75%, #F7D98A 99%, transparent),
+        radial-gradient(2px 2px at 65% 30%, white 99%, transparent),
+        radial-gradient(3px 3px at 85% 65%, #F7D98A 99%, transparent),
+        radial-gradient(2px 2px at 50% 50%, white 99%, transparent);
+
+    background-size: 260px 260px;
+
+    animation: containerStars 18s linear infinite;
+}
+
+@keyframes containerStars {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 260px 260px;
+    }
+}
+
+
+/* ===== 4. HEADING ===== */
+
+.main-heading {
+    text-align: center;
+    padding: 25px 15px 35px;
+}
+
+.main-heading h1 {
+    color: #F5DDAF;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    text-shadow: 0 4px 15px #21152D;
+
+    margin-bottom: 14px;
+}
+
+.main-heading h1 i {
+    color: #E5AFC4;
+    margin-right: 12px;
+}
+
+.main-heading p {
+    color: #E9DDEB;
+    font-size: 15px;
+}
+
+.heading-line {
+    width: 140px;
+    height: 3px;
+    margin: 18px auto 0;
+
+    border-radius: 10px;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--gold),
+        transparent
+    );
+}
+
+
+/* ===== 5. STATISTICS ===== */
+
+.stats-section {
+    margin: 30px 0 35px;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+
+    text-align: center;
+    padding: 27px 15px;
+
+    height: 100%;
+    min-height: 190px;
+
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,.25);
+
+    background: linear-gradient(145deg, #80649A, #503A68);
+
+    box-shadow: 0 10px 25px rgba(0,0,0,.22);
+
+    transition: .35s;
+
+    animation: cardAppear .8s ease both;
+}
+
+.stats-section .col-md-4:nth-child(2) .stat-card {
+    background: linear-gradient(145deg, #C17D98, #854D70);
+}
+
+.stats-section .col-md-4:nth-child(3) .stat-card {
+    background: linear-gradient(145deg, #648C91, #365D68);
+}
+
+.stat-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 130px;
+    height: 130px;
+
+    top: -55px;
+    right: -40px;
+
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.2);
+}
+
+.stat-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 30px rgba(0,0,0,.3);
+}
+
+.stat-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 15px;
+
+    border-radius: 18px;
+
+    background: rgba(255,255,255,.18);
+    border: 1px solid rgba(255,255,255,.3);
+
+    transition: .3s;
+}
+
+.stat-icon i {
+    font-size: 29px;
+    color: white;
+}
+
+.stat-card:hover .stat-icon {
+    transform: rotate(-7deg) scale(1.1);
+}
+
+.stat-card h3 {
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.stat-card p {
+    color: #FFE5B0;
+    font-size: 35px;
+    font-weight: 800;
+    margin: 10px 0;
+}
+
+.stat-card span {
+    color: #F4EAF1;
+    font-size: 12px;
+}
+
+
+/* ===== 6. MAIN CARDS ===== */
+
+.form-card,
+.students-card,
+.report-card {
+    background: linear-gradient(145deg, #FFFDFC, #F2EAF1);
+
+    color: var(--text);
+
+    border: 1px solid #E4CBD8;
+    border-radius: 20px;
+
+    padding: 28px;
+    margin-bottom: 27px;
+
+    box-shadow: 0 12px 30px rgba(25,15,35,.16);
+
+    transition: .3s;
+}
+
+.form-card:hover,
+.students-card:hover,
+.report-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 17px 35px rgba(25,15,35,.22);
+}
+
+
+/* ===== 7. SECTION HEADINGS ===== */
+
+.form-card h2,
+.students-card h2,
+.report-card h2 {
+    color: #503B5B;
+
+    font-size: 22px;
+    font-weight: 800;
+
+    text-align: center;
+
+    margin-bottom: 25px;
+}
+
+.form-card h2 i,
+.students-card h2 i,
+.report-card h2 i {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 43px;
+    height: 43px;
+
+    border-radius: 13px;
+    margin-right: 10px;
+
+    color: white;
+}
+
+.form-card h2 i {
+    background: linear-gradient(135deg, #9677AC, #624778);
+}
+
+.students-card h2 i {
+    background: linear-gradient(135deg, #6D9699, #416B73);
+}
+
+.report-card h2 i {
+    background: linear-gradient(135deg, #D5B477, #A5844C);
+}
+
+
+/* ===== 8. FORM ===== */
+
+.form-label {
+    display: flex;
+    align-items: center;
+
+    color: #503B5B;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    margin-bottom: 9px;
+}
+
+.field-icon {
+    width: 36px;
+    height: 36px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+    margin-right: 9px;
+
+    font-size: 17px;
+    color: white;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,.13);
+
+    transition: .3s;
+}
+
+.icon-id {
+    background: linear-gradient(135deg, #9275B4, #60447D);
+}
+
+.icon-name {
+    background: linear-gradient(135deg, #D18AA6, #9D5578);
+}
+
+.icon-subject1 {
+    background: linear-gradient(135deg, #7197BE, #45688F);
+}
+
+.icon-subject2 {
+    background: linear-gradient(135deg, #D5A36E, #A77542);
+}
+
+.icon-subject3 {
+    background: linear-gradient(135deg, #69A39B, #40756E);
+}
+
+.icon-attendance {
+    background: linear-gradient(135deg, #8D9E79, #5B704E);
+}
+
+.field-icon:hover {
+    transform: scale(1.1);
+}
+
+.form-control {
+    padding: 12px 14px;
+
+    border: 1px solid #D9C9D9;
+    border-radius: 11px;
+
+    background: white;
+    color: #493C50;
+
+    font-size: 14px;
+}
+
+.form-control::placeholder {
+    color: #A99AAA;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #9876A9;
+    box-shadow: 0 0 0 4px rgba(152,118,169,.16);
+}
+
+
+/* ===== 9. BUTTONS ===== */
+
+.btn-custom {
+    padding: 12px 22px;
+
+    border: none;
+    border-radius: 11px;
+
+    color: white;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    background: linear-gradient(135deg, #8D6BA2, #604675);
+
+    box-shadow: 0 5px 14px rgba(96,70,117,.25);
+
+    transition: .3s;
+}
+
+.btn-custom:hover {
+    color: white;
+
+    transform: translateY(-3px);
+
+    background: linear-gradient(135deg, #A181B4, #74568A);
+}
+
+.btn-custom i {
+    margin-right: 8px;
+}
+
+.btn-mercy {
+    color: #49351D;
+
+    background: linear-gradient(135deg, #E5CB91, #B89556);
+}
+
+.btn-mercy:hover {
+    color: #49351D;
+
+    background: linear-gradient(135deg, #F0DDAE, #C5A365);
+}
+
+
+/* ===== 10. TABLE ===== */
+
+.table-responsive {
+    border-radius: 14px;
+    overflow-x: auto;
+
+    border: 1px solid #D9C9D9;
+}
+
+.student-table {
+    width: 100%;
+    min-width: 750px;
+
+    text-align: center;
+    vertical-align: middle;
+
+    margin-bottom: 0;
+}
+
+.student-table thead th {
+    background: #503B5B !important;
+    color: white !important;
+
+    padding: 16px 12px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    border-color: #765F81 !important;
+
+    white-space: nowrap;
+}
+
+.student-table tbody td {
+    padding: 14px 10px;
+
+    color: #493C50;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    vertical-align: middle;
+
+    border-color: #E4D8E3 !important;
+}
+
+.student-table tbody tr:nth-child(even) td {
+    background: #F3EDF3;
+}
+
+.student-table tbody tr:nth-child(odd) td {
+    background: white;
+}
+
+.students-card .student-table tbody tr.valid-result > td {
+    background: #DCEDE1 !important;
+    color: #315D3C !important;
+}
+
+.students-card .student-table tbody tr.error-result > td {
+    background: #F8DDDC !important;
+    color: #912D31 !important;
+}
+
+.students-card .student-table tbody tr.mercy-result > td {
+    background: #F8EED4 !important;
+    color: #76551A !important;
+}
+
+
+/* ===== 11. REPORT ===== */
+
+.report-subtitle {
+    text-align: center;
+
+    color: #88778A;
+
+    font-size: 13px;
+
+    margin-bottom: 25px;
+}
+
+.report-subtitle i {
+    color: #B89556;
+    margin-right: 6px;
+}
+
+.report-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 18px;
+}
+
+.report-item {
+    padding: 23px 15px;
+
+    text-align: center;
+
+    border-radius: 17px;
+
+    background: linear-gradient(145deg, #80649A, #503A68);
+
+    border: 1px solid #A58CB6;
+
+    box-shadow: 0 7px 18px rgba(0,0,0,.13);
+
+    transition: .3s;
+}
+
+.report-item:nth-child(2) {
+    background: linear-gradient(145deg, #C17D98, #854D70);
+}
+
+.report-item:nth-child(3) {
+    background: linear-gradient(145deg, #648C91, #365D68);
+}
+
+.report-item:nth-child(4) {
+    background: linear-gradient(145deg, #B99A64, #80633D);
+}
+
+.report-item:hover {
+    transform: translateY(-5px);
+}
+
+.report-item span {
+    display: block;
+
+    color: white;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.report-item span i {
+    color: #FFE5B0;
+    margin-right: 7px;
+}
+
+.report-item h3 {
+    color: #FFE5B0;
+
+    font-size: 31px;
+    font-weight: 800;
+
+    margin-top: 13px;
+}
+
+
+/* =========================================
+   12. MERCY COMMITTEE - NEW DESIGN
+========================================= */
+
+/* Main Mercy Container */
+
+.mercy-details {
+    position: relative;
+    overflow: hidden;
+
+    width: 100%;
+
+    margin-top: 28px;
+    padding: 28px;
+
+    border-radius: 22px;
+
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(255,255,255,.9),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #F1EAF8,
+            #FFF4F7,
+            #F3EDF9
+        );
+
+    border: 1px solid #D9C5E4;
+
+    box-shadow:
+        0 10px 28px rgba(75, 55, 105, .12),
+        inset 0 0 20px rgba(255,255,255,.7);
+
+    animation: mercyAppear .6s ease both;
+}
+
+/* Mercy Heading */
+
+.mercy-title,
+.mercy-details h5 {
+    position: relative;
+
+    text-align: center;
+
+    color: #65466F;
+
+    font-size: 22px;
+    font-weight: 800;
+
+    margin-bottom: 25px;
+    padding-bottom: 17px;
+
+    border-bottom: 1px solid #DDCBE7;
+}
+
+.mercy-title i {
+    color: #C18BA7;
+    margin-right: 9px;
+}
+
+.mercy-title::after {
+    content: "";
+
+    position: absolute;
+
+    width: 90px;
+    height: 3px;
+
+    bottom: -2px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border-radius: 10px;
+
+    background: linear-gradient(
+        to right,
+        #80649A,
+        #D18AA6
+    );
+}
+
+
+/* Students Container */
+
+.mercy-students-container {
+    display: flex;
+    flex-direction: column;
+
+    gap: 22px;
+
+    width: 100%;
+}
+
+
+/* Individual Student Card */
+
+.mercy-student {
+    position: relative;
+    overflow: hidden;
+
+    width: 100%;
+
+    padding: 23px;
+
+    border-radius: 19px;
+
+    background: linear-gradient(
+        135deg,
+        #FFFFFF,
+        #FBF5FA
+    );
+
+    border: 1px solid #E5D5E9;
+    border-left: 5px solid #A783BB;
+
+    box-shadow: 0 7px 20px rgba(76, 53, 91, .09);
+
+    transition: .35s ease;
+}
+
+.mercy-student:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 13px 28px rgba(76, 53, 91, .15);
+
+    border-color: #C6A7D3;
+}
+
+
+/* Student Information */
+
+.mercy-student-info {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    padding-bottom: 20px;
+    margin-bottom: 22px;
+
+    border-bottom: 1px solid #EDE2EF;
+}
+
+.mercy-student-icon {
+    width: 53px;
+    height: 53px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 16px;
+
+    color: white;
+
+    font-size: 23px;
+
+    background: linear-gradient(
+        135deg,
+        #A98ABD,
+        #71538C
+    );
+
+    box-shadow: 0 5px 13px rgba(113,83,140,.2);
+}
+
+.mercy-student-name h6 {
+    color: #503B5B;
+
+    font-size: 17px;
+    font-weight: 800;
+
+    margin-bottom: 6px;
+}
+
+.mercy-student-name span {
+    display: inline-block;
+
+    color: #98738F;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mercy-student-name span i {
+    margin-right: 5px;
+    color: #B87591;
+}
+
+
+/* Grades Layout */
+
+.mercy-grades {
+    display: grid;
+
+    grid-template-columns: 1fr 65px 1fr;
+
+    align-items: center;
+
+    gap: 15px;
+
+    max-width: 680px;
+
+    margin: 0 auto;
+}
+
+
+/* Grade Boxes */
+
+.grade-box {
+    min-height: 155px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 20px 12px;
+
+    border-radius: 18px;
+
+    transition: .3s;
+}
+
+.grade-box:hover {
+    transform: scale(1.04);
+}
+
+
+/* Original Grade */
+
+.original-grade {
+    background: linear-gradient(
+        145deg,
+        #EDE4F5,
+        #DCD0EB
+    );
+
+    border: 1px solid #CBB8DC;
+
+    box-shadow: 0 5px 14px rgba(105,75,135,.10);
+}
+
+.original-grade .grade-label {
+    color: #725487;
+}
+
+.original-grade strong {
+    color: #604477;
+}
+
+
+/* New Grade */
+
+.new-grade {
+    background: linear-gradient(
+        145deg,
+        #FBE7EF,
+        #F3D2E0
+    );
+
+    border: 1px solid #E6BBD0;
+
+    box-shadow: 0 5px 14px rgba(184,117,145,.10);
+}
+
+.new-grade .grade-label {
+    color: #A15E7C;
+}
+
+.new-grade strong {
+    color: #A54F76;
+}
+
+
+/* Grade Labels */
+
+.grade-label {
+    display: block;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: .5px;
+
+    margin-bottom: 12px;
+}
+
+
+/* Grade Numbers */
+
+.grade-box strong {
+    display: block;
+
+    font-size: 36px;
+    font-weight: 900;
+
+    line-height: 1.2;
+}
+
+.grade-box small {
+    display: block;
+
+    margin-top: 10px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    color: #8B778F;
+}
+
+
+/* Arrow Between Grades */
+
+.mercy-arrow {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: auto;
+
+    border-radius: 50%;
+
+    color: white;
+
+    font-size: 21px;
+
+    background: linear-gradient(
+        135deg,
+        #A783BB,
+        #C17D98
+    );
+
+    box-shadow: 0 5px 15px rgba(139,91,137,.25);
+
+    animation: arrowPulse 2s infinite;
+}
+
+@keyframes arrowPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+
+/* Added Marks Badge */
+
+.mercy-badge {
+    width: fit-content;
+
+    margin: 20px auto 0;
+
+    padding: 9px 20px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    border-radius: 30px;
+
+    color: #80613A;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    background: linear-gradient(
+        135deg,
+        #F9EACB,
+        #F1DCA8
+    );
+
+    border: 1px solid #E5CB91;
+
+    box-shadow: 0 4px 10px rgba(184,149,86,.12);
+}
+
+.mercy-badge i {
+    color: #B18B48;
+}
+
+
+/* Empty Mercy Message */
+
+.mercy-empty {
+    text-align: center;
+
+    padding: 35px 15px;
+
+    border-radius: 16px;
+
+    background: #F8F2FA;
+
+    border: 1px dashed #CBB8DC;
+}
+
+.mercy-empty > i {
+    font-size: 35px;
+    color: #A783BB;
+
+    margin-bottom: 15px;
+}
+
+.mercy-empty h5 {
+    color: #65466F;
+    font-size: 18px;
+    font-weight: 800;
+
+    border: none;
+    margin-bottom: 10px;
+}
+
+.mercy-empty p {
+    color: #88778A;
+    font-size: 13px;
+
+    margin-bottom: 0;
+}
+
+
+/* Mercy Animation */
+
+@keyframes mercyAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ===== 13. ALERTS ===== */
+
+.alert-box {
+    display: none;
+
+    padding: 13px 16px;
+
+    border-radius: 11px;
+
+    margin-bottom: 18px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.alert-box.success {
+    display: block;
+
+    background: #E0EEE2;
+    color: #315D3C;
+
+    border: 1px solid #B4D0BB;
+}
+
+.alert-box.error {
+    display: block;
+
+    background: #F9E0DF;
+    color: #A12D32;
+
+    border: 1px solid #E9B6B3;
+}
+
+
+/* ===== 14. ANIMATION ===== */
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ===== 15. RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 15px 10px;
+    }
+
+    .app-container {
+        padding: 20px 14px;
+        border-radius: 19px;
+    }
+
+    .main-heading h1 {
+        font-size: 26px;
+    }
+
+    .main-heading p {
+        font-size: 12px;
+    }
+
+    .form-card,
+    .students-card,
+    .report-card {
+        padding: 20px 14px;
+    }
+
+    .stat-card {
+        min-height: 175px;
+        padding: 22px 12px;
+    }
+
+    .stat-card p {
+        font-size: 30px;
+    }
+
+    .btn-custom {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    .mercy-details {
+        padding: 20px 14px;
+    }
+
+    .mercy-student {
+        padding: 18px 14px;
+    }
+
+    .grade-box {
+        min-height: 140px;
+        padding: 15px 8px;
+    }
+
+    .grade-box strong {
+        font-size: 30px;
+    }
+
+    .mercy-grades {
+        grid-template-columns: 1fr 45px 1fr;
+        gap: 8px;
+    }
+
+    .mercy-arrow {
+        width: 42px;
+        height: 42px;
+        font-size: 17px;
+    }
+}
+
+
+/* ===== MOBILE ===== */
+
+@media (max-width: 480px) {
+
+    .main-heading h1 {
+        font-size: 21px;
+    }
+
+    .report-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .app-container {
+        padding: 15px 10px;
+    }
+
+    .mercy-title,
+    .mercy-details h5 {
+        font-size: 18px;
+    }
+
+    .mercy-student-name h6 {
+        font-size: 15px;
+    }
+
+    .mercy-grades {
+        grid-template-columns: 1fr;
+        gap: 12px;
+
+        max-width: 260px;
+    }
+
+    .grade-box {
+        min-height: 125px;
+    }
+
+    .grade-box strong {
+        font-size: 34px;
+    }
+
+    .mercy-arrow {
+        transform: rotate(90deg);
+    }
+
+    .mercy-arrow:hover {
+        transform: rotate(90deg);
+    }
+
+    .mercy-badge {
+        font-size: 11px;
+    }
+
+    .mercy-student-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 19px;
+    }
+
+}
+.designer-tag {
+    position: absolute;
+    top: 18px;
+    left: 22px;
+    z-index: 100;
+    padding: 8px 17px;
+    background: linear-gradient(135deg, #f3e4cf, #d9c09f);
+    border: 1px solid #c5a477;
+    border-radius: 5px 2px 6px 3px;
+    transform: rotate(-8deg);
+    box-shadow: 2px 4px 8px rgba(0,0,0,0.2);
+}
+
+.designer-name {
+    font-family: cursive;
+    font-size: 25px;
+    font-style: italic;
+    font-weight: bold;
+    color: #60445f;
+    letter-spacing: -3px;
+}
+
+.tag-star {
+    color: #a77b45;
+    font-size: 12px;
+    margin-left: 5px;
+}
+
+.tag-pin {
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    background: #b87591;
+    border: 2px solid #f5e8d2;
+    border-radius: 50%;
+}
